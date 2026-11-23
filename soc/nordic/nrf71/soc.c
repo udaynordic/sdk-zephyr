@@ -219,11 +219,13 @@ static void antsw_setup(void)
 #if defined(CONFIG_SOC_NRF71_WIFI_BOOT)
 static void wifi_setup(void)
 {
-	/* Kickstart the LMAC processor */
+	/* Kickstart the LMAC and UMAC processors */
 	NRF_WIFICORE_LRCCONF_LRC0->POWERON =
 		(LRCCONF_POWERON_MAIN_AlwaysOn << LRCCONF_POWERON_MAIN_Pos);
 	NRF_WIFICORE_LMAC_VPR->INITPC = (uint32_t)(uintptr_t)NRF_WICR->FIRMWARE.LMACINITPC;
 	NRF_WIFICORE_LMAC_VPR->CPURUN = (VPR_CPURUN_EN_Running << VPR_CPURUN_EN_Pos);
+	NRF_WIFICORE_UMAC_VPR->INITPC = (uint32_t)(uintptr_t)NRF_WICR->FIRMWARE.UMACINITPC;
+	NRF_WIFICORE_UMAC_VPR->CPURUN = (VPR_CPURUN_EN_Running << VPR_CPURUN_EN_Pos);
 }
 #endif
 #endif

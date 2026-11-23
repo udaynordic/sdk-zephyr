@@ -27,4 +27,16 @@
 #define PWR_ANTSWC_ENABLE (0x3UL)
 #endif /* DT_HAS_COMPAT_STATUS_OKAY(nordic_nrf_pwr_antswc) */
 
+/**
+ * @brief nRF71 SoC bring-up (also used by TF-M).
+ *
+ * Programs WICR, antenna switch, optional Wi-Fi LMAC boot, and other
+ * application-core setup. When @kconfig{CONFIG_SOC_NRF71_WIFI_BOOT} is
+ * disabled, the LMAC processor is left stopped until the application
+ * starts it.
+ *
+ * @return 0 on success, or a negative errno on WICR failure.
+ */
+int nordicsemi_nrf71_init(void);
+
 #endif /* _NORDICSEMI_NRF71_SOC_H_ */
